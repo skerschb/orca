@@ -1,0 +1,10 @@
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+
+# Architect generated outputs
+architect/architectures/

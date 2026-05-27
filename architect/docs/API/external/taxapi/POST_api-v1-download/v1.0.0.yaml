@@ -1,0 +1,21 @@
+openapi: "3.1.0"
+info:
+  title: "TaxAPI — POST /api/v1/download"
+  version: "1.0.0"
+  description: "Allows subcriber to select a version of the form they want to download, applies all changes to the original form and creates a downloadable version of the form"
+  x-service: "TaxAPI"
+  x-contract-type: "rest"
+  x-exposure: "external"
+  x-allowed-consumers:
+    - "Subscriber"
+  x-session: "2026-05-26-tax-review"
+  x-project: "tax review"
+
+paths:
+  /api/v1/download:
+    post:
+      summary: "Allows subcriber to select a version of the form they want to download, applies all changes to the original form and creates a downloadable version of the form"
+      description: ""
+      responses:
+        "200":
+          description: "Success"

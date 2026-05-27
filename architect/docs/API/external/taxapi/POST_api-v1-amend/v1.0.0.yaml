@@ -1,0 +1,21 @@
+openapi: "3.1.0"
+info:
+  title: "TaxAPI — POST /api/v1/amend"
+  version: "1.0.0"
+  description: "takes a subscribers form input to change their original file submission and makes a change to their form, versions the change, persists it"
+  x-service: "TaxAPI"
+  x-contract-type: "rest"
+  x-exposure: "external"
+  x-allowed-consumers:
+    - "Subscriber"
+  x-session: "2026-05-26-tax-review"
+  x-project: "tax review"
+
+paths:
+  /api/v1/amend:
+    post:
+      summary: "takes a subscribers form input to change their original file submission and makes a change to their form, versions the change, persists it"
+      description: ""
+      responses:
+        "200":
+          description: "Success"

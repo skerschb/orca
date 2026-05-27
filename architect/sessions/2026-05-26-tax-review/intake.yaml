@@ -1,0 +1,169 @@
+session_id: "2026-05-26-tax-review"
+created_at: "2026-05-26T10:15:19Z"
+
+project:
+  name: "tax-review"
+  display_name: "tax review"
+
+interview:
+  description: "A tax preparer has a draft 1040 in front of them, mostly done. Build a tool that looks at the draft and surfaces likely issues: missing forms, unusual numbers vs. last year, suspected errors, missed deductions, anything that warrants a second look before the partner signs off. The preparer should be able to triage each item in as few clicks as possible."
+
+  user_and_problem: "subscribers"
+
+  mvp_scope:
+    - users can login and auth through a react native app
+    - users can upload a file through the app
+    - users can validate the file against rules for 1040 forms
+    - users can review the results of the validation pass and fix the failures via editable fields in the UI
+    - users can resubmit their corrected forms for validation
+    - users can logoff
+    - users can download the altered form for submission to the IRS
+
+  out_of_scope:
+    - persistence to a database (use a file instead)
+
+  technical_context:
+    - Golang for the BE service
+    - React native for the FE
+    - store all user inputs and interactions in flat files, including the state of the validation pass (what fields failed), json.
+    - Integration with IRS-provided tax form service
+    - Integration with either an LLM for deduction opportunities or if possible some sort of tax review API
+
+  sensitive_areas:
+    - no
+
+  done_definition:
+    - (none)
+
+  timeline: "urgent-mvp"
+
+components:
+  - name: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+    repo_name: "Tax-BE"
+    repo_path: "/Users/suek/Code/Tax-BE"
+  - name: "FE service in React native that handles user interaction"
+    repo_name: "Tax-FE"
+    repo_path: "/Users/suek/Code/Tax-FE"
+
+architecture:
+  type: "distributed"
+  root_dir: "/Users/suek/Code"
+
+contracts:
+  - contract_type: "rest"
+    service_name: "TaxAPI"
+    endpoints:
+      - method: "POST"
+        path: "/api/v1/auth"
+        description: "accepts google auth inputs from FE, authenticates, and checks if user is entltled to use the system"
+        exposure: "external"
+        version: "1.0.0"
+        is_new: true
+        component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+        consumers:
+          - "Subscriber"
+        doc:
+          task_id: "DOC-taxapi-POST_api-v1-auth"
+          aitools_path: "architect/docs/API/external/taxapi/POST_api-v1-auth/v1.0.0.yaml"
+          project_path: "docs/api/external/taxapi/POST_api-v1-auth/v1.0.0.yaml"
+      - method: "POST"
+        path: "/api/v1/upload"
+        description: "allows user to upload a file to persist locally to the service"
+        exposure: "external"
+        version: "1.0.0"
+        is_new: true
+        component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+        consumers:
+          - "Subscriber"
+        doc:
+          task_id: "DOC-taxapi-POST_api-v1-upload"
+          aitools_path: "architect/docs/API/external/taxapi/POST_api-v1-upload/v1.0.0.yaml"
+          project_path: "docs/api/external/taxapi/POST_api-v1-upload/v1.0.0.yaml"
+      - method: "POST"
+        path: "/api/v1/validate"
+        description: "validates the form fields from the file the user uploads"
+        exposure: "external"
+        version: "1.0.0"
+        is_new: true
+        component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+        consumers:
+          - "Subscriber"
+        doc:
+          task_id: "DOC-taxapi-POST_api-v1-validate"
+          aitools_path: "architect/docs/API/external/taxapi/POST_api-v1-validate/v1.0.0.yaml"
+          project_path: "docs/api/external/taxapi/POST_api-v1-validate/v1.0.0.yaml"
+      - method: "POST"
+        path: "/api/v1/amend"
+        description: "takes a subscribers form input to change their original file submission and makes a change to their form, versions the change, persists it"
+        exposure: "external"
+        version: "1.0.0"
+        is_new: true
+        component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+        consumers:
+          - "Subscriber"
+        doc:
+          task_id: "DOC-taxapi-POST_api-v1-amend"
+          aitools_path: "architect/docs/API/external/taxapi/POST_api-v1-amend/v1.0.0.yaml"
+          project_path: "docs/api/external/taxapi/POST_api-v1-amend/v1.0.0.yaml"
+      - method: "POST"
+        path: "/api/v1/download"
+        description: "Allows subcriber to select a version of the form they want to download, applies all changes to the original form and creates a downloadable version of the form"
+        exposure: "external"
+        version: "1.0.0"
+        is_new: true
+        component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+        consumers:
+          - "Subscriber"
+        doc:
+          task_id: "DOC-taxapi-POST_api-v1-download"
+          aitools_path: "architect/docs/API/external/taxapi/POST_api-v1-download/v1.0.0.yaml"
+          project_path: "docs/api/external/taxapi/POST_api-v1-download/v1.0.0.yaml"
+      - method: "POST"
+        path: "/api/v1/checkForm"
+        description: "Allows the Tax-BE to call the policy engine PolicyEngine US (python librarryy) to validate the form and check for deductions"
+        exposure: "internal"
+        version: "1.0.0"
+        is_new: true
+        component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+        consumers:
+          - "Tax-BE service"
+        doc:
+          task_id: "DOC-taxapi-POST_api-v1-checkform"
+          aitools_path: "architect/docs/API/internal/taxapi/POST_api-v1-checkform/v1.0.0.yaml"
+          project_path: "docs/api/internal/taxapi/POST_api-v1-checkform/v1.0.0.yaml"
+
+doc_tasks:
+  - task_id: "DOC-taxapi-POST_api-v1-auth"
+    title: "Document POST /api/v1/auth (TaxAPI)"
+    exposure: "external"
+    project_doc_path: "docs/api/external/taxapi/POST_api-v1-auth/v1.0.0.yaml"
+    component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+  - task_id: "DOC-taxapi-POST_api-v1-upload"
+    title: "Document POST /api/v1/upload (TaxAPI)"
+    exposure: "external"
+    project_doc_path: "docs/api/external/taxapi/POST_api-v1-upload/v1.0.0.yaml"
+    component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+  - task_id: "DOC-taxapi-POST_api-v1-validate"
+    title: "Document POST /api/v1/validate (TaxAPI)"
+    exposure: "external"
+    project_doc_path: "docs/api/external/taxapi/POST_api-v1-validate/v1.0.0.yaml"
+    component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+  - task_id: "DOC-taxapi-POST_api-v1-amend"
+    title: "Document POST /api/v1/amend (TaxAPI)"
+    exposure: "external"
+    project_doc_path: "docs/api/external/taxapi/POST_api-v1-amend/v1.0.0.yaml"
+    component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+  - task_id: "DOC-taxapi-POST_api-v1-download"
+    title: "Document POST /api/v1/download (TaxAPI)"
+    exposure: "external"
+    project_doc_path: "docs/api/external/taxapi/POST_api-v1-download/v1.0.0.yaml"
+    component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+  - task_id: "DOC-taxapi-POST_api-v1-checkform"
+    title: "Document POST /api/v1/checkForm (TaxAPI)"
+    exposure: "internal"
+    project_doc_path: "docs/api/internal/taxapi/POST_api-v1-checkform/v1.0.0.yaml"
+    component: "BE service in Golang to handle file uploads, form parsing, persistence of fields, validation layer, and call out to PolicyEngine libraries"
+
+# Filled in after the Claude Code planning step
+plan_artifact: plan.md
+tasks_dir: tasks/

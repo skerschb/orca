@@ -1,0 +1,21 @@
+openapi: "3.1.0"
+info:
+  title: "TaxAPI — POST /api/v1/upload"
+  version: "1.0.0"
+  description: "allows user to upload a file to persist locally to the service"
+  x-service: "TaxAPI"
+  x-contract-type: "rest"
+  x-exposure: "external"
+  x-allowed-consumers:
+    - "Subscriber"
+  x-session: "2026-05-26-tax-review"
+  x-project: "tax review"
+
+paths:
+  /api/v1/upload:
+    post:
+      summary: "allows user to upload a file to persist locally to the service"
+      description: ""
+      responses:
+        "200":
+          description: "Success"

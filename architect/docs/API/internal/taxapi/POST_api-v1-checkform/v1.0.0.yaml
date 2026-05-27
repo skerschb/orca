@@ -1,0 +1,21 @@
+openapi: "3.1.0"
+info:
+  title: "TaxAPI — POST /api/v1/checkForm"
+  version: "1.0.0"
+  description: "Allows the Tax-BE to call the policy engine PolicyEngine US (python librarryy) to validate the form and check for deductions"
+  x-service: "TaxAPI"
+  x-contract-type: "rest"
+  x-exposure: "internal"
+  x-allowed-consumers:
+    - "Tax-BE service"
+  x-session: "2026-05-26-tax-review"
+  x-project: "tax review"
+
+paths:
+  /api/v1/checkForm:
+    post:
+      summary: "Allows the Tax-BE to call the policy engine PolicyEngine US (python librarryy) to validate the form and check for deductions"
+      description: ""
+      responses:
+        "200":
+          description: "Success"

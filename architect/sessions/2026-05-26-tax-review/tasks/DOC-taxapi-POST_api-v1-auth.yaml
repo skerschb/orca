@@ -1,0 +1,43 @@
+id: DOC-taxapi-POST_api-v1-auth
+slug: document-post-api-v1-auth-taxapi
+created_at: "2026-05-26T10:15:19Z"
+created_by: architect
+source: architect
+state: ready
+provider: claude
+
+title: "Document POST /api/v1/auth (TaxAPI)"
+goal: >
+  Write and maintain the OpenAPI contract document for POST /api/v1/auth (external, v1.0.0). The document lives at docs/api/external/taxapi/POST_api-v1-auth/v1.0.0.yaml.
+
+scope:
+  allowed_paths:
+    - docs/api/**
+  forbidden_paths:
+    - .env
+    - infra/**
+    - migrations/**
+    - secrets/**
+
+agents:
+  planner: .agent/agents/planner.md
+  implementer: .agent/agents/implementer.md
+  reviewer: .agent/agents/reviewer.md
+
+skills:
+  - .agent/skills/code-review/SKILL.md
+
+acceptance_criteria:
+  - OpenAPI YAML at docs/api/external/taxapi/POST_api-v1-auth/v1.0.0.yaml is complete and valid
+  - info.version is "1.0.0"
+  - x-exposure is "external"
+  - x-allowed-consumers lists all known consumers
+
+flow:
+  - planner
+  - implementer
+  - reviewer
+
+human_approval_required:
+  - touching_forbidden_paths
+  - dependency_changes

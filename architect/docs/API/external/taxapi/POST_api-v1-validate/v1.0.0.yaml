@@ -1,0 +1,21 @@
+openapi: "3.1.0"
+info:
+  title: "TaxAPI — POST /api/v1/validate"
+  version: "1.0.0"
+  description: "validates the form fields from the file the user uploads"
+  x-service: "TaxAPI"
+  x-contract-type: "rest"
+  x-exposure: "external"
+  x-allowed-consumers:
+    - "Subscriber"
+  x-session: "2026-05-26-tax-review"
+  x-project: "tax review"
+
+paths:
+  /api/v1/validate:
+    post:
+      summary: "validates the form fields from the file the user uploads"
+      description: ""
+      responses:
+        "200":
+          description: "Success"
